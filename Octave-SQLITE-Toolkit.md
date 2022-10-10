@@ -75,7 +75,7 @@ The functions currently available in the toolkit are described below;
 ### 3.1.1 @octave_sqlite/close
 _**close (DB)**_
 
-     Close the sqlite connection represented by the object DB.
+Close the sqlite connection represented by the object DB.
 
 **Inputs:**
 
@@ -86,12 +86,12 @@ _**close (DB)**_
 
      None
 
-     See also: sqlite.
+See also: sqlite.
 
 ### 3.1.2 @octave_sqlite/isopen
 _**YESNO = isopen (DB)**_
 
-     Return true if the sqlite connection is open.
+Return true if the sqlite connection is open.
 
 **Inputs:**
 
@@ -103,14 +103,14 @@ _**YESNO = isopen (DB)**_
      YESNO
          Boolean for if the database is still open.
          
-     See also: sqlite, close.
+See also: sqlite, close.
 
 ### 3.1.3 sqlite
 _**DB = sqlite (FILENAME)**_
 
 _**DB = sqlite (FILENAME, MODE)**_
 
-     Create a sqlite database connection
+Create a sqlite database connection
 
 **Inputs:**
 
@@ -127,12 +127,12 @@ _**DB = sqlite (FILENAME, MODE)**_
          
 **Examples:**
 
-     Open a sqlite database, failing if it doesnt exist.
+Open a sqlite database, failing if it doesnt exist.
 
     db = sqlite("mytest.db");
     
     
-     Open a sqlite database, creating it if it doesnt exist.
+Open a sqlite database, creating it if it doesnt exist.
 
     db = sqlite("mytest.db", "create");
     
@@ -141,8 +141,7 @@ _**DB = sqlite (FILENAME, MODE)**_
 ### 3.2.1 @octave_sqlite/fetch
 _**DATA = fetch (DB, SQLQUERY)**_
 
-     Return rows of data after runnning a sql query on a sqlite
-     database.
+Return rows of data after runnning a sql query on a sqlite database.
 
 **Inputs:**
 
@@ -163,16 +162,16 @@ _**DATA = fetch (DB, SQLQUERY)**_
      DATA
          a table containing the query result.
          
-     See also: sqlite, sqlread.
+See also: sqlite, sqlread.
 
 ### 3.2.2 @octave_sqlite/sqlread
 _**DATA = sqlread (DB, TABLENAME)**_
 
 _**DATA = sqlread (DB, TABLENAME, PROPERTYNAME, PROPERTYVALUE ...)**_
 
-     Return rows of data from table TABLENAME in a sqlite database.
+Return rows of data from table TABLENAME in a sqlite database.
 
-     This function is the equivalent of running SELECT * FROM TABLE.
+This function is the equivalent of running SELECT * FROM TABLE.
 
 **Inputs:**
 
@@ -193,18 +192,19 @@ _**DATA = sqlread (DB, TABLENAME, PROPERTYNAME, PROPERTYVALUE ...)**_
      DATA
          a table containing the query result.
          
-     See also: sqlite, fetch.
+See also: sqlite, fetch.
+
 ## 3.3 Exporting Data
 ### 3.3.1 @octave_sqlite/sqlwrite
 _**sqlwrite (DB, TABLENAME, DATA)**_
 
 _**sqlwrite (DB, TABLENAME, DATA, PROPERTYNAME, PROPERTYVALUE ...)**_
 
-     Insert rows of data from TABLENAME.
+Insert rows of data from TABLENAME.
 
-     If the table does not exist it will be created, using the
-     COlumnType propery if available otherwise, the type of input data
-     will be used to determine field types.
+If the table does not exist it will be created, using the
+ColumnType propery if available otherwise, the type of input data
+will be used to determine field types.
 
 **Inputs:**
 
@@ -226,12 +226,13 @@ _**sqlwrite (DB, TABLENAME, DATA, PROPERTYNAME, PROPERTYVALUE ...)**_
 
      None
 
-     See also: sqlite, execute.
+See also: sqlite, execute.
+
 ## 3.4 Database Operations
 ### 3.4.1 @octave_sqlite/commit
 _**commit (DB)**_
 
-     Commit pending transactions of sqlite connection.
+Commit pending transactions of sqlite connection.
 
 **Inputs:**
 
@@ -242,12 +243,12 @@ _**commit (DB)**_
 
      None
 
-     See also: sqlite, rollback.
+See also: sqlite, rollback.
 
 ### 3.4.2 @octave_sqlite/execute
 _**execute (DB, SQLQUERY)**_
 
-     Execute non select sql query SQLQUERY on a sqlite database.
+Execute non select sql query SQLQUERY on a sqlite database.
 
 **Inputs:**
 
@@ -260,12 +261,12 @@ _**execute (DB, SQLQUERY)**_
 
      None
 
-     See also: sqlite, fetch.
+See also: sqlite, fetch.
 
 ### 3.4.3 @octave_sqlite/rollback
 _**rollback (DB)**_
 
-     Rollback pending transactions of sqlite connection.
+Rollback pending transactions of sqlite connection.
 
 **Inputs:**
 
@@ -276,7 +277,8 @@ _**rollback (DB)**_
 
      None
 
-     See also: sqlite, commit.
+See also: sqlite, commit.
+
 ## 3.5 Support Functions
 ### 3.5.1 dbtable
 _**TABLE = dbtable()**_
@@ -285,8 +287,8 @@ _**TABLE = dbtable (VAR1, ... VARN)**_
 
 _**TABLE = dbtable (... PROPERTYNAME, PROPERTYVALUE)**_
 
-     Basic implementation of a table type to avoid dependancies on other
-     packages.
+Basic implementation of a table type to avoid dependancies on other
+packages.
 
 **Inputs:**
 
@@ -295,6 +297,7 @@ _**TABLE = dbtable (... PROPERTYNAME, PROPERTYVALUE)**_
          When the input is a variable, the variable name will be used
          as the column name, otherwise the columns will be Var1 ...
          VarN.
+
      PROPERTYNAME, PROPERTYVALUE
          Property name/value pairs, where known property names are:
          VariableNames
