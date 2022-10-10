@@ -1,4 +1,4 @@
-<h1>Octave SQLITE Toolkit</h1>
+Octave SQLITE Toolkit
 
  # Introduction
 
