@@ -238,7 +238,7 @@ _**commit (DB)**_
      DB
          Previously created octave_sqlite object
          
-**     Outputs:**
+**Outputs:**
 
      None
 
@@ -263,7 +263,7 @@ _**execute (DB, SQLQUERY)**_
      See also: sqlite, fetch.
 
 ### 3.4.3 @octave_sqlite/rollback
-_** rollback (DB)**_
+_**rollback (DB)**_
 
      Rollback pending transactions of sqlite connection.
 
