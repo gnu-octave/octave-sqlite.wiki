@@ -1,6 +1,6 @@
 <h1>Octave SQLITE Toolkit</h1>
 
- Introduction
+ # Introduction
 
 The Octave SQLITE toolkit is a set of SQLITE routines for GNU Octave
 
