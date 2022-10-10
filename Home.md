@@ -1,8 +1,11 @@
 <h1>Octave SQLITE Toolkit</h1>
 
  # Introduction
+
 The Octave SQLITE toolkit is a set of SQLITE routines for GNU Octave
+
  # 1 Installing and loading
+
 The toolkit must be installed and then loaded to be used.
  It can be installed in GNU Octave directly from the website, or can be
 installed in an off-line mode via a downloaded tarball.
@@ -11,7 +14,9 @@ installed in an off-line mode via a downloaded tarball.
 successfully install the toolkit.
  The toolkit must be then be loaded once per each GNU Octave session in
 order to use its functionality.
+
  ## 1.1 Online Direct install
+
 With an internet connection available, the octave sqlite package can be
 installed from the octave-sqlite website using the following command
 within GNU Octave:
@@ -19,18 +24,25 @@ within GNU Octave:
 sqlite-0.0.1.tar.gz/download
  The latest released version of the toolkit will be downloaded and
 installed.
+
  ## 1.2 Off-line install
+
 With the toolkit package already downloaded, and in the current
 directory when running GNU Octave, the package can be installed using
 the following command within GNU Octave:
-  pkg install octave-sqlite-0.0.1.tar.gz
+    pkg install octave-sqlite-0.0.1.tar.gz
+
  ## 1.3 Loading
+
 Regardless of the method of installing the toolkit, in order to use its
 functions, the toolkit must be loaded using the pkg load command:
-  pkg load sqlite
+    pkg load sqlite
 The toolkit must be loaded on each GNU Octave session.
+
  # 2 Basic Usage Overview
+
 ## 2.1 Connection to a sqlite database
+
 Connection to the database is done using the sqlite function.
  **Example:**
   db = sqlite('testdb.db')
@@ -42,17 +54,25 @@ AutoCommit: on
 
 
 ## 2.2 Read a table
+
 To quickly read data from a table, use the sqlread function
  **Example:**
   data = sqlread(db, "TestTable")
+
  ## 2.3 Close the database
+
 To close the database, use the close function
  **Example:**
   close(db)
+
  # 3 Function Reference
+
 The functions currently available in the toolkit are described below;
+
  ## 3.1 SQLITE connection
+
 ### 3.1.1 @octave_sqlite/close
+
 *** close (DB)***
   Close the sqlite connection represented by the object DB.
  ** Inputs:**
