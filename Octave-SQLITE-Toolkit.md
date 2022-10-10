@@ -73,32 +73,32 @@ The functions currently available in the toolkit are described below;
 
 ## 3.1 SQLITE connection
 ### 3.1.1 @octave_sqlite/close
-*** close (DB)***
+_**close (DB)**_
 
      Close the sqlite connection represented by the object DB.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          Previously created octave_sqlite object
          
-**     Inputs:**
+**Outputs:**
 
      None
 
      See also: sqlite.
 
 ### 3.1.2 @octave_sqlite/isopen
-*** YESNO = isopen (DB)***
+_**YESNO = isopen (DB)**_
 
      Return true if the sqlite connection is open.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          previously opened sqlite database.
          
-**     Outputs:**
+**Outputs:**
 
      YESNO
          Boolean for if the database is still open.
@@ -106,13 +106,13 @@ The functions currently available in the toolkit are described below;
      See also: sqlite, close.
 
 ### 3.1.3 sqlite
-*** DB = sqlite (FILENAME)***
+_**DB = sqlite (FILENAME)**_
 
-*** DB = sqlite (FILENAME, MODE)***
+_**DB = sqlite (FILENAME, MODE)**_
 
      Create a sqlite database connection
 
-**     Inputs:**
+**Inputs:**
 
      'filename'
          Filename of the sqlite database
@@ -120,12 +120,12 @@ The functions currently available in the toolkit are described below;
          mode for the sqlite access 'readonly', 'connect' (default),
          'create'.
          
-**     Outputs:**
+**Outputs:**
 
      'db'
          a opened SQLITE database as a octave_sqlite object
          
-**     Examples:**
+**Examples:**
 
      Open a sqlite database, failing if it doesnt exist.
 
@@ -139,12 +139,12 @@ The functions currently available in the toolkit are described below;
     
 ## 3.2 Importing Data
 ### 3.2.1 @octave_sqlite/fetch
-*** DATA = fetch (DB, SQLQUERY)***
+_**DATA = fetch (DB, SQLQUERY)**_
 
      Return rows of data after runnning a sql query on a sqlite
      database.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          currently open sqlite database.
@@ -158,7 +158,7 @@ The functions currently available in the toolkit are described below;
               String value 'preserve' (default) or 'modify' to flag
               renaming of variable names (currently ignored)
               
-**     Outputs:**
+**Outputs:**
 
      DATA
          a table containing the query result.
@@ -166,15 +166,15 @@ The functions currently available in the toolkit are described below;
      See also: sqlite, sqlread.
 
 ### 3.2.2 @octave_sqlite/sqlread
-*** DATA = sqlread (DB, TABLENAME)***
+_**DATA = sqlread (DB, TABLENAME)**_
 
-*** DATA = sqlread (DB, TABLENAME, PROPERTYNAME, PROPERTYVALUE ...)***
+_**DATA = sqlread (DB, TABLENAME, PROPERTYNAME, PROPERTYVALUE ...)**_
 
      Return rows of data from table TABLENAME in a sqlite database.
 
      This function is the equivalent of running SELECT * FROM TABLE.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          currently open sqlite database.
@@ -188,7 +188,7 @@ The functions currently available in the toolkit are described below;
               String value 'preserve' (default) or 'modify' to flag
               renaming of variable names (currently ignored)
               
-**     Outputs:**
+**Outputs:**
 
      DATA
          a table containing the query result.
@@ -196,9 +196,9 @@ The functions currently available in the toolkit are described below;
      See also: sqlite, fetch.
 ## 3.3 Exporting Data
 ### 3.3.1 @octave_sqlite/sqlwrite
-*** sqlwrite (DB, TABLENAME, DATA)***
+_**sqlwrite (DB, TABLENAME, DATA)**_
 
-*** sqlwrite (DB, TABLENAME, DATA, PROPERTYNAME, PROPERTYVALUE ...)***
+_**sqlwrite (DB, TABLENAME, DATA, PROPERTYNAME, PROPERTYVALUE ...)**_
 
      Insert rows of data from TABLENAME.
 
@@ -206,7 +206,7 @@ The functions currently available in the toolkit are described below;
      COlumnType propery if available otherwise, the type of input data
      will be used to determine field types.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          Previously created octave_sqlite object
@@ -222,18 +222,18 @@ The functions currently available in the toolkit are described below;
               used if the table is created as part of the rite
               operation.
               
-**     Outputs:**
+**Outputs:**
 
      None
 
      See also: sqlite, execute.
 ## 3.4 Database Operations
 ### 3.4.1 @octave_sqlite/commit
-*** commit (DB)***
+_**commit (DB)**_
 
      Commit pending transactions of sqlite connection.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          Previously created octave_sqlite object
@@ -245,50 +245,50 @@ The functions currently available in the toolkit are described below;
      See also: sqlite, rollback.
 
 ### 3.4.2 @octave_sqlite/execute
-*** execute (DB, SQLQUERY)***
+_**execute (DB, SQLQUERY)**_
 
      Execute non select sql query SQLQUERY on a sqlite database.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          Previously created octave_sqlite object
      SQLQUERY
          A valid non selecting SQL query string
          
-**     Inputs:**
+**Inputs:**
 
      None
 
      See also: sqlite, fetch.
 
 ### 3.4.3 @octave_sqlite/rollback
-*** rollback (DB)***
+_** rollback (DB)**_
 
      Rollback pending transactions of sqlite connection.
 
-**     Inputs:**
+**Inputs:**
 
      DB
          Previously created octave_sqlite object
          
-**     Outputs:**
+**Outputs:**
 
      None
 
      See also: sqlite, commit.
 ## 3.5 Support Functions
 ### 3.5.1 dbtable
-*** TABLE = dbtable()***
+_**TABLE = dbtable()**_
 
-*** TABLE = dbtable (VAR1, ... VARN)***
+_**TABLE = dbtable (VAR1, ... VARN)**_
 
-*** TABLE = dbtable (... PROPERTYNAME, PROPERTYVALUE)***
+_**TABLE = dbtable (... PROPERTYNAME, PROPERTYVALUE)**_
 
      Basic implementation of a table type to avoid dependancies on other
      packages.
 
-**     Inputs:**
+**Inputs:**
 
      VAR1 ... VARN
          Variables or data to be used as the column data of the table.
@@ -305,7 +305,7 @@ The functions currently available in the toolkit are described below;
               access.  If not specified it will be "Rows" and
               "Variables".
               
-**     Outputs:**
+**Outputs:**
 
      TABLE
          a dbtable object
