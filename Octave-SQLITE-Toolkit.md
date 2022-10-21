@@ -67,5 +67,6 @@ To close the database, use the close function
 
      close(db)
 
+# 3 Documentation
 
 See the documentation (https://gnu-octave.github.io/octave-sqlite/) for full usage of the toolkit
